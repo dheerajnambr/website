@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <defs>
+    <linearGradient id="bookGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="pagesGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f093fb;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#f5576c;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Book Cover -->
+  <rect x="6" y="4" width="20" height="24" rx="2" fill="url(#bookGradient)" stroke="#fff" stroke-width="0.5"/>
+  
+  <!-- Book Pages -->
+  <rect x="8" y="6" width="16" height="20" rx="1" fill="url(#pagesGradient)" opacity="0.9"/>
+  
+  <!-- Book Binding -->
+  <rect x="6" y="4" width="3" height="24" rx="1" fill="url(#bookGradient)" opacity="0.8"/>
+  
+  <!-- Text Lines -->
+  <rect x="10" y="10" width="12" height="1" fill="#fff" opacity="0.8"/>
+  <rect x="10" y="13" width="10" height="1" fill="#fff" opacity="0.6"/>
+  <rect x="10" y="16" width="11" height="1" fill="#fff" opacity="0.7"/>
+  <rect x="10" y="19" width="9" height="1" fill="#fff" opacity="0.5"/>
+</svg>

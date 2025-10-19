@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Backup & Restore - Home Library{% endblock %}
+{% block content %}
+<div class="section-header">
+    <h3><i class="fas fa-shield-alt"></i> Backup & Restore</h3>
+    <p>Create backups (excluding PDFs) and restore when needed.</p>
+</div>
+
+<div class="backup-section">
+    <div class="backup-actions">
+        <form method="POST" action="{{ url_for('backup_now') }}">
+            <button class="btn btn-primary btn-large" type="submit"><i class="fas fa-download"></i>Create Backup Now</button>
+        </form>
+    </div>
+</div>
+
+<div class="restore-section">
+    <div class="section-header">
+        <h3><i class="fas fa-upload"></i> Restore Backup</h3>
+        <p>Upload a previously downloaded backup .zip file to restore.</p>
+    </div>
+    <form method="POST" action="{{ url_for('restore_backup') }}" enctype="multipart/form-data" class="restore-form">
+        <div class="form-group">
+            <label class="form-label">Backup .zip</label>
+            <input type="file" class="form-control" name="backup_zip" accept=".zip" required>
+        </div>
+        <button class="btn btn-warning" type="submit"><i class="fas fa-upload"></i>Restore</button>
+    </form>
+</div>
+
+<div class="backups-section">
+    <div class="section-header">
+        <h3><i class="fas fa-archive"></i> Existing Backups</h3>
+    </div>
+    {% if backups %}
+    <div class="backups-grid">
+        {% for b in backups %}
+        <div class="backup-item">
+            <div class="backup-info">
+                <h4><i class="fas fa-file-archive"></i> {{ b.name }}</h4>
+                <p><i class="fas fa-weight-hanging"></i> Size: {{ (b.size/1024)|round(1) }} KB</p>
+            </div>
+            <div class="backup-actions">
+                <a class="btn btn-success btn-small" href="{{ url_for('download_backup', name=b.name) }}"><i class="fas fa-download"></i>Download</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-backups">
+        <div class="empty-icon"><i class="fas fa-box-open"></i></div>
+        <h3>No backups yet</h3>
+        <p>Create your first backup to get started.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
