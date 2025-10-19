@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- Temple Steps (High Detail) -->
+  <rect x="8" y="124" width="112" height="4" fill="#000000" rx="2"/>
+  <rect x="12" y="120" width="104" height="4" fill="#333333" rx="2"/>
+  <rect x="16" y="116" width="96" height="4" fill="#666666" rx="2"/>
+  <rect x="20" y="112" width="88" height="4" fill="#999999" rx="2"/>
+  
+  <!-- Main Temple Building -->
+  <rect x="32" y="56" width="64" height="56" fill="#FFFFFF" stroke="#000000" stroke-width="2" rx="4"/>
+  
+  <!-- Temple Roof (Triangular) -->
+  <polygon points="24,56 64,32 104,56" fill="#000000"/>
+  
+  <!-- Temple Columns (6 Columns) -->
+  <rect x="38" y="56" width="4" height="56" fill="#FFFFFF" stroke="#000000" stroke-width="1.5" rx="2"/>
+  <rect x="48" y="56" width="4" height="56" fill="#FFFFFF" stroke="#000000" stroke-width="1.5" rx="2"/>
+  <rect x="58" y="56" width="4" height="56" fill="#FFFFFF" stroke="#000000" stroke-width="1.5" rx="2"/>
+  <rect x="68" y="56" width="4" height="56" fill="#FFFFFF" stroke="#000000" stroke-width="1.5" rx="2"/>
+  <rect x="78" y="56" width="4" height="56" fill="#FFFFFF" stroke="#000000" stroke-width="1.5" rx="2"/>
+  <rect x="88" y="56" width="4" height="56" fill="#FFFFFF" stroke="#000000" stroke-width="1.5" rx="2"/>
+  
+  <!-- Temple Door -->
+  <rect x="58" y="88" width="12" height="24" fill="#000000" rx="2"/>
+  
+  <!-- Temple Windows -->
+  <rect x="44" y="76" width="6" height="6" fill="#000000" rx="1"/>
+  <rect x="78" y="76" width="6" height="6" fill="#000000" rx="1"/>
+  
+  <!-- Temple Pediment (Top Triangle) -->
+  <polygon points="32,56 64,40 96,56" fill="#333333"/>
+  
+  <!-- Temple Capitals (Column Tops) -->
+  <rect x="36" y="56" width="8" height="4" fill="#FFFFFF" stroke="#000000" stroke-width="1" rx="2"/>
+  <rect x="46" y="56" width="8" height="4" fill="#FFFFFF" stroke="#000000" stroke-width="1" rx="2"/>
+  <rect x="56" y="56" width="8" height="4" fill="#FFFFFF" stroke="#000000" stroke-width="1" rx="2"/>
+  <rect x="66" y="56" width="8" height="4" fill="#FFFFFF" stroke="#000000" stroke-width="1" rx="2"/>
+  <rect x="76" y="56" width="8" height="4" fill="#FFFFFF" stroke="#000000" stroke-width="1" rx="2"/>
+  <rect x="86" y="56" width="8" height="4" fill="#FFFFFF" stroke="#000000" stroke-width="1" rx="2"/>
+  
+  <!-- Column Fluting (Vertical Lines) -->
+  <line x1="40" y1="56" x2="40" y2="112" stroke="#CCCCCC" stroke-width="0.8"/>
+  <line x1="50" y1="56" x2="50" y2="112" stroke="#CCCCCC" stroke-width="0.8"/>
+  <line x1="60" y1="56" x2="60" y2="112" stroke="#CCCCCC" stroke-width="0.8"/>
+  <line x1="70" y1="56" x2="70" y2="112" stroke="#CCCCCC" stroke-width="0.8"/>
+  <line x1="80" y1="56" x2="80" y2="112" stroke="#CCCCCC" stroke-width="0.8"/>
+  <line x1="90" y1="56" x2="90" y2="112" stroke="#CCCCCC" stroke-width="0.8"/>
+  
+  <!-- Temple Base -->
+  <rect x="28" y="112" width="72" height="4" fill="#000000" rx="2"/>
+  
+  <!-- Roof Details -->
+  <line x1="24" y1="56" x2="64" y2="32" stroke="#666666" stroke-width="1"/>
+  <line x1="104" y1="56" x2="64" y2="32" stroke="#666666" stroke-width="1"/>
+  
+  <!-- Pediment Details -->
+  <line x1="32" y1="56" x2="64" y2="40" stroke="#666666" stroke-width="1"/>
+  <line x1="96" y1="56" x2="64" y2="40" stroke="#666666" stroke-width="1"/>
+  
+  <!-- Column Shadows -->
+  <rect x="39" y="57" width="2" height="54" fill="#EEEEEE"/>
+  <rect x="49" y="57" width="2" height="54" fill="#EEEEEE"/>
+  <rect x="59" y="57" width="2" height="54" fill="#EEEEEE"/>
+  <rect x="69" y="57" width="2" height="54" fill="#EEEEEE"/>
+  <rect x="79" y="57" width="2" height="54" fill="#EEEEEE"/>
+  <rect x="89" y="57" width="2" height="54" fill="#EEEEEE"/>
+</svg>

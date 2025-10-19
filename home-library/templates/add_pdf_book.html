@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit PDF Book' if pdf else 'Add PDF Book' }} - Home Library{% endblock %}
+{% block content %}
+<div class="form-container">
+    <div class="form-header">
+        <h2><i class="fas fa-book-open"></i> {{ 'Edit PDF Book' if pdf else 'Add PDF Book' }}</h2>
+        <a class="back-link" href="{{ url_for('pdf_library') }}"><i class="fas fa-arrow-left"></i>Back</a>
+    </div>
+    <form id="{{ 'edit-pdf-form' if pdf else 'add-pdf-form' }}" method="POST" enctype="multipart/form-data">
+        <div class="form-grid">
+            <div class="form-group">
+                <label class="form-label">Title *</label>
+                <input class="form-control" name="title" value="{{ pdf.title if pdf else '' }}" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Author *</label>
+                <input class="form-control" name="author" value="{{ pdf.author if pdf else '' }}" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Personal Book Number</label>
+                <input class="form-control" name="personal_book_number" value="{{ pdf.personal_book_number if pdf else '' }}" placeholder="BK_NO_0001">
+            </div>
+            <div class="form-group">
+                <label class="form-label">ISBN</label>
+                <input class="form-control" name="isbn" value="{{ pdf.isbn if pdf else '' }}">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Publisher</label>
+                <input class="form-control" name="publisher" value="{{ pdf.publisher if pdf else '' }}">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Publication Date</label>
+                <input type="date" class="form-control" name="publication_date" value="{{ pdf.publication_date if pdf else '' }}">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Primary Genre</label>
+                <input class="form-control" name="primary_genre" value="{{ pdf.primary_genre if pdf else '' }}">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Sub Genre</label>
+                <input class="form-control" name="sub_genre" value="{{ pdf.sub_genre if pdf else '' }}">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Pages</label>
+                <input type="number" class="form-control" name="pages" value="{{ pdf.pages if pdf else 0 }}">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Language</label>
+                <input class="form-control" name="language" value="{{ pdf.language if pdf else 'English' }}">
+            </div>
+            <div class="form-group full-width">
+                <label class="form-label">Description</label>
+                <textarea class="form-control" name="description" rows="3">{{ pdf.description if pdf else '' }}</textarea>
+            </div>
+            <div class="form-group full-width">
+                <label class="form-label">Summary</label>
+                <textarea class="form-control" name="summary" rows="3">{{ pdf.summary if pdf else '' }}</textarea>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Cover Image</label>
+                <input type="file" class="form-control" name="cover_image" accept="image/*">
+                {% if pdf and pdf.cover_image %}
+                <div class="current-image">
+                    <img class="current-cover-preview" src="{{ url_for('static', filename='uploads/books/' ~ pdf.cover_image) }}">
+                </div>
+                {% endif %}
+            </div>
+            <div class="form-group">
+                <label class="form-label">PDF File {% if not pdf %}*{% endif %}</label>
+                <input type="file" class="form-control" name="pdf_file" accept=".pdf" {% if not pdf %}required{% endif %}>
+                <span class="form-help">Max ~50MB. PDFs are stored locally and excluded from backups.</span>
+            </div>
+        </div>
+        <div class="form-actions">
+            <a class="btn btn-secondary" href="{{ url_for('pdf_library') }}"><i class="fas fa-times"></i>Cancel</a>
+            <button class="btn btn-primary" type="submit"><i class="fas fa-save"></i>{{ 'Update' if pdf else 'Upload' }}</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}PDF Library - Home Library{% endblock %}
+{% block content %}
+<div class="header-section">
+    <h1 class="page-title">PDF Library</h1>
+    <div class="header-actions">
+        {% if session.admin %}
+        <a class="btn btn-primary" href="{{ url_for('add_pdf_book') }}"><i class="fas fa-upload"></i>Add PDF Book</a>
+        {% endif %}
+    </div>
+</div>
+
+<div class="search-filter-section">
+    <form class="search-form">
+        <div class="search-input-group">
+            <input id="search-input" class="search-input" type="text" placeholder="Search PDF books by title, author, or genre...">
+            <button class="search-btn" type="button"><i class="fas fa-search"></i></button>
+        </div>
+    </form>
+    <div class="filters">
+        <select id="genre-filter" class="filter-select">
+            <option value="all">All Genres</option>
+            {% for g in pdf_books|map(attribute='primary_genre')|unique %}
+            {% if g %}
+            <option value="{{ g|lower }}">{{ g }}</option>
+            {% endif %}
+            {% endfor %}
+        </select>
+    </div>
+</div>
+
+{% if pdf_books %}
+<div class="pdf-grid">
+    {% for p in pdf_books %}
+    <div class="pdf-card" data-genre="{{ (p.primary_genre or '')|lower }}">
+        <div class="pdf-icon"><i class="fas fa-file-pdf"></i></div>
+        <div class="pdf-info">
+            <div class="pdf-title">{{ p.title }}</div>
+            <div class="pdf-author">by {{ p.author or 'Unknown' }}</div>
+            <div class="pdf-actions">
+                <a class="btn btn-success btn-sm" href="{{ url_for('pdf_reader', pdf_id=p.id) }}"><i class="fas fa-book-open"></i>Read</a>
+                {% if session.admin %}
+                <a class="btn btn-warning btn-sm" href="{{ url_for('edit_pdf', pdf_id=p.id) }}"><i class="fas fa-edit"></i>Edit</a>
+                <form method="POST" action="{{ url_for('delete_pdf', pdf_id=p.id) }}" onsubmit="return confirm('Delete this PDF book?')" style="display:inline;">
+                    <button class="btn btn-danger btn-sm" type="submit"><i class="fas fa-trash"></i>Delete</button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <div class="empty-icon"><i class="fas fa-book-open"></i></div>
+    <h3>No PDF Books Yet</h3>
+    <p>Start building your digital library by uploading your first PDF book!</p>
+    {% if session.admin %}
+    <a class="btn btn-primary btn-large" href="{{ url_for('add_pdf_book') }}"><i class="fas fa-upload"></i>Upload Your First PDF</a>
+    {% endif %}
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Admin Profile - Home Library{% endblock %}
+{% block content %}
+<div class="header-section">
+    <h1 class="page-title"><i class="fas fa-user-cog"></i> Admin Profile</h1>
+    <div class="header-actions">
+        <a class="btn btn-secondary" href="{{ url_for('change_password') }}"><i class="fas fa-key"></i>Change Password</a>
+    </div>
+</div>
+
+<div class="form-container">
+    <div class="form-header">
+        <h2><i class="fas fa-user"></i> Profile Information</h2>
+    </div>
+
+    <form method="POST" action="{{ url_for('update_admin_profile') }}">
+        <div class="form-grid">
+            <div class="form-group">
+                <label class="form-label">Username</label>
+                <input class="form-control" value="{{ admin.username }}" readonly>
+                <span class="form-help">Username cannot be changed</span>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Full Name</label>
+                <input class="form-control" name="full_name" value="{{ admin.full_name or '' }}" placeholder="Enter your full name">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" name="email" value="{{ admin.email or '' }}" placeholder="Enter your email">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Phone</label>
+                <input class="form-control" name="phone" value="{{ admin.phone or '' }}" placeholder="Enter your phone number">
+            </div>
+            <div class="form-group full-width">
+                <label class="form-label">Bio</label>
+                <textarea class="form-control" name="bio" rows="4" placeholder="Tell us about yourself...">{{ admin.bio or '' }}</textarea>
+            </div>
+        </div>
+        
+        <div class="form-actions">
+            <button class="btn btn-primary" type="submit"><i class="fas fa-save"></i>Update Profile</button>
+        </div>
+    </form>
+</div>
+
+<div class="admin-actions-section">
+    <div class="section-header">
+        <h3><i class="fas fa-cogs"></i> Admin Actions</h3>
+    </div>
+    
+    <div class="admin-actions-grid">
+        <a class="admin-action-card" href="{{ url_for('change_password') }}">
+            <div class="admin-action-icon"><i class="fas fa-key"></i></div>
+            <div class="admin-action-content">
+                <h4>Change Password</h4>
+                <p>Update your account password</p>
+            </div>
+        </a>
+        
+        <a class="admin-action-card" href="{{ url_for('backup_restore') }}">
+            <div class="admin-action-icon"><i class="fas fa-download"></i></div>
+            <div class="admin-action-content">
+                <h4>Backup & Restore</h4>
+                <p>Manage system backups</p>
+            </div>
+        </a>
+        
+        <a class="admin-action-card" href="{{ url_for('upload_logo') }}">
+            <div class="admin-action-icon"><i class="fas fa-image"></i></div>
+            <div class="admin-action-content">
+                <h4>Upload Logo</h4>
+                <p>Change website logo</p>
+            </div>
+        </a>
+        
+        <a class="admin-action-card" href="{{ url_for('import_excel') }}">
+            <div class="admin-action-icon"><i class="fas fa-file-import"></i></div>
+            <div class="admin-action-content">
+                <h4>Import Books</h4>
+                <p>Import books from Excel</p>
+            </div>
+        </a>
+    </div>
+</div>
+{% endblock %}

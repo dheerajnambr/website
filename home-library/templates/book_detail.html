@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block title %}{{ book.title }} - Details{% endblock %}
+{% block content %}
+<div class="book-detail-container">
+    <div class="book-detail-header">
+        <a class="back-link" href="{{ url_for('index') }}"><i class="fas fa-arrow-left"></i>Back to List</a>
+        <div class="book-actions">
+            {% if session.admin %}
+            <a class="btn btn-warning btn-small" href="{{ url_for('edit_book', book_id=book.id) }}"><i class="fas fa-edit"></i>Edit</a>
+            <form method="POST" action="{{ url_for('delete_book', book_id=book.id) }}" onsubmit="return confirm('Delete this book?')" style="display:inline;">
+                <button class="btn btn-danger btn-small" type="submit"><i class="fas fa-trash"></i>Delete</button>
+            </form>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="book-detail-content">
+        <div class="book-detail-image">
+            {% if book.image_filename %}
+            <img class="detail-cover-image" src="{{ url_for('static', filename='uploads/books/' ~ book.image_filename) }}" alt="{{ book.title }}">
+            {% else %}
+            <div class="no-cover-large">
+                <i class="fas fa-book"></i>
+                <span>No Cover</span>
+            </div>
+            {% endif %}
+            {% if book.personal_book_number %}
+            <div class="book-number-display">
+                <div>Book Number</div>
+                <div class="book-number">{{ book.personal_book_number }}</div>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="book-detail-info">
+            <div class="book-detail-title">{{ book.title }}</div>
+            <div class="book-detail-author">by {{ book.author or 'Unknown' }}</div>
+
+            <div class="book-meta">
+                {% if book.publisher %}<div class="meta-item"><strong>Publisher:</strong> {{ book.publisher }}</div>{% endif %}
+                {% if book.publication_date %}<div class="meta-item"><strong>Publication Date:</strong> {{ book.publication_date }}</div>{% endif %}
+                {% if book.pages %}<div class="meta-item"><strong>Pages:</strong> {{ book.pages }}</div>{% endif %}
+                {% if book.language %}<div class="meta-item"><strong>Language:</strong> {{ book.language }}</div>{% endif %}
+                {% if book.isbn %}<div class="meta-item"><strong>ISBN:</strong> {{ book.isbn }}</div>{% endif %}
+                <div class="meta-item"><strong>Date Added:</strong> {{ book.created_at }}</div>
+            </div>
+
+            <div class="genre-section">
+                <h3><i class="fas fa-layer-group"></i> Genre</h3>
+                <div class="genre-display">
+                    <div class="genre-item primary">
+                        <strong>Primary</strong>
+                        <span class="genre-value primary">{{ book.primary_genre or 'N/A' }}</span>
+                    </div>
+                    <div class="genre-item sub">
+                        <strong>Sub</strong>
+                        <span class="genre-value sub">{{ book.sub_genre or 'N/A' }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rack-details-section">
+                <h3><i class="fas fa-box"></i> Rack Details</h3>
+                {% if book.rack_section or book.shelf_number or book.position or book.location_description %}
+                <div class="rack-details">
+                    <div class="rack-detail-item"><strong>Rack Section</strong><span class="rack-value">{{ book.rack_section or 'N/A' }}</span></div>
+                    <div class="rack-detail-item"><strong>Shelf Number</strong><span class="rack-value">{{ book.shelf_number or 'N/A' }}</span></div>
+                    <div class="rack-detail-item"><strong>Position</strong><span class="rack-value">{{ book.position or 'N/A' }}</span></div>
+                    <div class="rack-detail-item"><strong>Location</strong><span class="rack-value">{{ book.location_description or 'N/A' }}</span></div>
+                </div>
+                {% else %}
+                <div class="no-location-section">
+                    <div class="no-location-message">
+                        <i class="fas fa-info-circle"></i>
+                        <span>No physical location recorded yet.</span>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+
+            {% if book.summary %}
+            <div class="book-summary">
+                <h3><i class="fas fa-file-alt"></i> Summary</h3>
+                <div class="summary-content">{{ book.summary }}</div>
+            </div>
+            {% endif %}
+
+            {% if book.description %}
+            <div class="book-description">
+                <h3>Description</h3>
+                <p>{{ book.description }}</p>
+            </div>
+            {% endif %}
+
+            <div class="comments-section">
+                <div class="comments-header">
+                    <h3><i class="fas fa-comments"></i> Comments</h3>
+                </div>
+                <div class="comments-list">
+                    {% for c in comments %}
+                    <div class="comment">
+                        <div class="comment-header">
+                            <div class="comment-author">{{ c.author or 'Guest' }}</div>
+                            <div class="comment-date">{{ c.created_at }}</div>
+                        </div>
+                        <div class="comment-text">{{ c.text }}</div>
+                    </div>
+                    {% else %}
+                    <p>No comments yet.</p>
+                    {% endfor %}
+                </div>
+                <form id="comment-form" method="POST" action="{{ url_for('post_comment') }}" class="comment-form">
+                    <input type="hidden" name="content_type" value="book">
+                    <input type="hidden" name="content_id" value="{{ book.id }}">
+                    <div class="form-group">
+                        <label class="form-label">Your Name</label>
+                        <input class="form-control" name="author" placeholder="Optional">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Comment</label>
+                        <textarea class="form-control" name="text" rows="3" required></textarea>
+                    </div>
+                    <button class="btn btn-primary" type="submit"><i class="fas fa-paper-plane"></i>Post Comment</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

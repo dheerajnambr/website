@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Home Library{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=realistic-sparks">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+    <link rel="alternate icon" href="{{ url_for('static', filename='favicon.ico') }}">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='apple-touch-icon.png') }}">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo-container">
+                {% if logo_exists() %}
+                <div class="nav-logo">
+                    <img src="{{ url_for('static', filename='uploads/logo/logo.png') }}" alt="Logo">
+                </div>
+                {% else %}
+                <!-- Fallback logo with firecracker animation -->
+                <div class="nav-logo fallback-logo">
+                    📚
+                </div>
+                {% endif %}
+                <h1 class="nav-title">
+                    <span class="library-icon" id="libraryIcon">
+                        <img src="{{ url_for('static', filename='library-icon.svg') }}" alt="Library Icon" class="library-icon-img">
+                    </span>
+                    Home Library
+                </h1>
+            </div>
+            
+            <div class="nav-menu">
+                <a href="{{ url_for('index') }}" class="nav-link">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="{{ url_for('pdf_library') }}" class="nav-link">
+                    <i class="fas fa-book-open"></i> PDF Library
+                </a>
+                <a href="{{ url_for('rack_management') }}" class="nav-link">
+                    <i class="fas fa-boxes"></i> Rack Management
+                </a>
+                {% if session.admin %}
+                <a href="{{ url_for('add_book') }}" class="nav-link">
+                    <i class="fas fa-plus"></i> Add Book
+                </a>
+                <a href="{{ url_for('backup_restore') }}" class="nav-link">
+                    <i class="fas fa-download"></i> Backup
+                </a>
+                {% endif %}
+            </div>
+            
+            <div class="nav-auth">
+                {% if session.admin %}
+                <span class="admin-badge">
+                    <i class="fas fa-crown"></i> Admin
+                </span>
+                <a href="{{ url_for('admin_profile') }}" class="nav-link">
+                    <i class="fas fa-user-cog"></i> Profile
+                </a>
+                <a href="{{ url_for('logout') }}" class="nav-link logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+                {% else %}
+                <a href="{{ url_for('login') }}" class="nav-link login-btn">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for message in messages %}
+                    <div class="flash-message">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 Home Library. Built with Flask and ❤️</p>
+            {% if session.admin %}
+            <div class="admin-footer-links">
+                <a href="{{ url_for('backup_restore') }}">Backup & Restore</a>
+                <a href="{{ url_for('upload_logo') }}">Upload Logo</a>
+            </div>
+            {% endif %}
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

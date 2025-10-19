@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Home - Home Library{% endblock %}
+{% block content %}
+<div class="header-section">
+    <h1 class="page-title">My Book Collection</h1>
+    <div class="header-actions">
+        {% if session.admin %}
+        <a class="btn btn-primary" href="{{ url_for('add_book') }}"><i class="fas fa-plus"></i>Add Book</a>
+        <a class="btn btn-info" href="{{ url_for('import_excel') }}"><i class="fas fa-file-import"></i>Import from Excel</a>
+        <a class="btn btn-secondary" href="{{ url_for('upload_logo') }}"><i class="fas fa-image"></i>Upload Logo</a>
+        {% endif %}
+		<a class="btn btn-warning" href="{{ url_for('rack_management') }}"><i class="fas fa-boxes"></i>Rack Management</a>
+        <a class="btn btn-danger" href="{{ url_for('pdf_library') }}"><i class="fas fa-book-open"></i>PDF Library</a>
+    </div>
+</div>
+
+<div class="search-filter-section">
+    <form class="search-form" method="GET" action="{{ url_for('index') }}">
+        <div class="search-input-group">
+            <input id="search-input" class="search-input" type="text" name="q" value="{{ request.args.get('q','') }}" placeholder="Search books by title, author, genre, or book number...">
+            <button class="search-btn" type="submit"><i class="fas fa-search"></i></button>
+        </div>
+    </form>
+    <div class="filter-section">
+        <select id="rack-filter" class="rack-filter" onchange="location.href='?rack='+this.value{% if request.args.get('q') %}+'&q={{ request.args.get('q')|urlencode }}'{% endif %}{% if request.args.get('genre') %}+'&genre={{ request.args.get('genre')|urlencode }}'{% endif %}">
+            <option value="all">All Racks</option>
+            {% for r in racks %}
+            <option value="{{ r|lower }}" {% if request.args.get('rack','all')|lower == r|lower %}selected{% endif %}>{{ r }}</option>
+            {% endfor %}
+        </select>
+        <select id="genre-filter" class="genre-filter" onchange="location.href='?genre='+this.value{% if request.args.get('q') %}+'&q={{ request.args.get('q')|urlencode }}'{% endif %}{% if request.args.get('rack') %}+'&rack={{ request.args.get('rack')|urlencode }}'{% endif %}">
+            <option value="all">All Genres</option>
+            {% for g in genres %}
+            <option value="{{ g|lower }}" {% if request.args.get('genre','all')|lower == g|lower %}selected{% endif %}>{{ g }}</option>
+            {% endfor %}
+        </select>
+        <a class="clear-filter" href="{{ url_for('index') }}"><i class="fas fa-times"></i>Clear</a>
+    </div>
+</div>
+
+{% if books %}
+<div class="books-grid">
+    {% for b in books %}
+    <div class="book-card" data-genre="{{ (b.primary_genre or '')|lower }}" data-rack="{{ (b.rack_section or '')|lower }}">
+        <div class="book-number-badge">{{ b.personal_book_number or 'N/A' }}</div>
+        {% if b.rack_section %}
+        <div class="rack-badge"><i class="fas fa-box"></i>{{ b.rack_section }}</div>
+        {% endif %}
+        <a href="{{ url_for('book_detail', book_id=b.id) }}">
+            <div class="book-cover">
+                {% if b.image_filename %}
+                <img class="cover-image" src="{{ url_for('static', filename='uploads/books/' ~ b.image_filename) }}" alt="{{ b.title }}">
+                {% else %}
+                <div class="no-cover">
+                    <i class="fas fa-book"></i>
+                    <span>No Cover</span>
+                </div>
+                {% endif %}
+            </div>
+        </a>
+        <div class="book-info">
+            <div class="book-title">{{ b.title }}</div>
+            <div class="book-author">by {{ b.author or 'Unknown' }}</div>
+            <div class="genre-info">
+                {% if b.primary_genre %}<span class="primary-genre">{{ b.primary_genre }}</span>{% endif %}
+                {% if b.sub_genre %}<span class="sub-genre">{{ b.sub_genre }}</span>{% endif %}
+            </div>
+            <div class="book-actions">
+                <a class="action-btn read" title="Details" href="{{ url_for('book_detail', book_id=b.id) }}"><i class="fas fa-eye"></i></a>
+                {% if session.admin %}
+                <a class="action-btn edit" title="Edit" href="{{ url_for('edit_book', book_id=b.id) }}"><i class="fas fa-edit"></i></a>
+                <form method="POST" action="{{ url_for('delete_book', book_id=b.id) }}" onsubmit="return confirm('Delete this book?')" style="display:inline;">
+                    <button class="action-btn delete" title="Delete" type="submit"><i class="fas fa-trash"></i></button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <div class="empty-icon"><i class="fas fa-book"></i></div>
+    <h3>No books found</h3>
+    <p>Start building your collection by adding your first book!</p>
+    {% if session.admin %}
+    <a class="btn btn-primary btn-large" href="{{ url_for('add_book') }}"><i class="fas fa-plus"></i>Add Your First Book</a>
+    <a class="btn btn-info btn-large" href="{{ url_for('import_excel') }}"><i class="fas fa-file-import"></i>Import Books from Excel</a>
+    {% endif %}
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}Edit Book - Home Library{% endblock %}
+{% block content %}
+<div class="form-container">
+    <div class="form-header">
+        <h2><i class="fas fa-edit"></i> Edit Book</h2>
+        <a class="back-link" href="{{ url_for('book_detail', book_id=book.id) }}"><i class="fas fa-arrow-left"></i>Back</a>
+    </div>
+
+    <form id="edit-book-form" method="POST" enctype="multipart/form-data">
+        <div class="form-grid">
+            <div class="form-group">
+                <label class="form-label">Title *</label>
+                <input class="form-control" name="title" value="{{ book.title }}" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Author</label>
+                <input class="form-control" name="author" value="{{ book.author }}">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Personal Book Number</label>
+                <input class="form-control" name="personal_book_number" value="{{ book.personal_book_number }}">
+            </div>
+            <div class="form-group">
+                <label class="form-label">ISBN</label>
+                <input class="form-control" name="isbn" value="{{ book.isbn }}">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Publisher</label>
+                <input class="form-control" name="publisher" value="{{ book.publisher }}">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Publication Date</label>
+                <input type="date" class="form-control" name="publication_date" value="{{ book.publication_date }}">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Primary Genre</label>
+                <input class="form-control" name="primary_genre" value="{{ book.primary_genre }}">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Sub Genre</label>
+                <input class="form-control" name="sub_genre" value="{{ book.sub_genre }}">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Pages</label>
+                <input type="number" class="form-control" name="pages" value="{{ book.pages or 0 }}">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Language</label>
+                <input class="form-control" name="language" value="{{ book.language }}">
+            </div>
+            <div class="form-group full-width">
+                <label class="form-label">Description</label>
+                <textarea class="form-control" name="description" rows="3">{{ book.description }}</textarea>
+            </div>
+            <div class="form-group full-width">
+                <label class="form-label">Summary</label>
+                <textarea class="form-control" name="summary" rows="3">{{ book.summary }}</textarea>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Rack Section</label>
+                <input class="form-control" name="rack_section" value="{{ book.rack_section }}">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Shelf Number</label>
+                <input class="form-control" name="shelf_number" value="{{ book.shelf_number }}">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Position</label>
+                <input class="form-control" name="position" value="{{ book.position }}">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Location Description</label>
+                <input class="form-control" name="location_description" value="{{ book.location_description }}">
+            </div>
+            <div class="form-group full-width">
+                <label class="form-label">Notes</label>
+                <textarea class="form-control" name="notes" rows="3">{{ book.notes }}</textarea>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Cover Image</label>
+                <input type="file" class="form-control" name="cover_image" accept="image/*">
+                {% if book.image_filename %}
+                <div class="current-image">
+                    <img class="current-cover-preview" src="{{ url_for('static', filename='uploads/books/' ~ book.image_filename) }}">
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        <div class="form-actions">
+            <a class="btn btn-secondary" href="{{ url_for('book_detail', book_id=book.id) }}"><i class="fas fa-times"></i>Cancel</a>
+            <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i>Update Book</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
